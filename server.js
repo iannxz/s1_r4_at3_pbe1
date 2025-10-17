@@ -54,7 +54,7 @@ app.post("/usuarios", async (req, res) => {
     res.status(201).json({ message: "Usuário criado com sucesso!", usuario: newUser });
   } catch (error) {
     console.error("Erro no servidor:", error);
-    res.status(500).json({ erro: "Ocorreu um erro interno no servidor." });
+    res.status(500).json({ erro: "Ocorreu um erro interno no servidor" });
   }
 });
 
