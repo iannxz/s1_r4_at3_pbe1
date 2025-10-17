@@ -1,4 +1,4 @@
-// erro 
+// ignora
 
 const express = require("express");
 const app = express();
@@ -6,6 +6,7 @@ const PORT = 8081;
 
 app.use(express.json());
 
+// post valores usuarios
 app.post("/soma", (req, res) => {
   const { numeros } = req.body;
 
@@ -15,26 +16,23 @@ app.post("/soma", (req, res) => {
     });
   }
 
-  for (let i = 0; i < numeros.length; i++) {
-    const valor = numeros[i]
-    if (isNaN(valor)) {
-      return res.status(400).send({
-        erro: `o valor informado nao é um número válido`,
-      });
-    }
+  const soma = numeros.reduce((acumulador, valorAtual) => {
+  const numero = parseFloat(valorAtual);
+ 
+  if (!isNaN(numero)) {
+    return acumulador + numero;
   }
-
-  const soma = numeros.reduce(
-    (acumulador, valorAtual) => acumulador + valorAtual,
-    0
-  );
+  
+  return acumulador; 
+}, 0);
 
   res.status(200).send({
     mensagem: "soma realizada",
-    numerosRecebidos: numeros,
-    resultado: soma,
+    numero: soma,
   });
 });
+
+
 
 app.listen(PORT, () => {
   console.log(`Servidor respondendo em: http://localhost:${PORT}`);
